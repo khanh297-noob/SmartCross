@@ -70,7 +70,7 @@ export const TRANSLATIONS = {
       notFoundTitle: 'Không tìm thấy sản phẩm',
       notFoundDesc: 'Sản phẩm này không tồn tại hoặc đã bị gỡ khỏi danh sách demo.',
       goHome: 'Về trang chủ',
-      demoNotice: 'Giá, cân nặng và ảnh là dữ liệu mô phỏng cho bài tập demo.',
+      demoNotice: '',
     },
     cart: {
       title: 'Giỏ hàng của bạn',
@@ -292,7 +292,7 @@ export const TRANSLATIONS = {
       notFoundTitle: '未找到该商品',
       notFoundDesc: '该商品不存在或已从演示列表中移除。',
       goHome: '返回首页',
-      demoNotice: '价格、重量与图片均为演示模拟数据。',
+      demoNotice: '',
     },
     cart: {
       title: '我的购物车',
