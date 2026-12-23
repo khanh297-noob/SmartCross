@@ -1,29 +1,23 @@
-import {
-  Bell,
-  Globe,
-  Home,
-  Package,
-  ShoppingCart,
-  User,
-} from 'lucide-react';
-import { Link, NavLink } from 'react-router-dom';
-import { useApp } from '../../context/AppContext';
-import { formatVnd } from '../../utils/format';
+import { Bell, Globe, Home, Package, ShoppingCart, User } from "lucide-react";
+import { Link, NavLink } from "react-router-dom";
+import { useApp } from "../../context/AppContext";
+import { formatVnd } from "../../utils/format";
 
 export default function Header() {
-  const { language, toggleLanguage, exchangeRate, cartCount, unreadCount, t } = useApp();
+  const { language, toggleLanguage, exchangeRate, cartCount, unreadCount, t } =
+    useApp();
 
   const navItems = [
-    { to: '/', label: t('nav.home'), icon: Home, end: true },
-    { to: '/cart', label: t('nav.cart'), icon: ShoppingCart, badge: cartCount },
+    { to: "/", label: t("nav.home"), icon: Home, end: true },
+    { to: "/cart", label: t("nav.cart"), icon: ShoppingCart, badge: cartCount },
     {
-      to: '/notifications',
-      label: t('nav.notifications'),
+      to: "/notifications",
+      label: t("nav.notifications"),
       icon: Bell,
       badge: unreadCount,
-      badgeColor: 'bg-orange-500',
+      badgeColor: "bg-orange-500",
     },
-    { to: '/account', label: t('nav.account'), icon: User },
+    { to: "/account", label: t("nav.account"), icon: User },
   ];
 
   return (
@@ -39,18 +33,18 @@ export default function Header() {
               <span className="font-extrabold tracking-tight text-base sm:text-lg text-white">
                 SMARTCROSS
               </span>
-              <span className="hidden sm:inline-flex text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                {t('common.demoBadge')}
-              </span>
             </div>
             <p className="hidden lg:block text-[11px] text-slate-400">
-              {t('brandSubtitle')}
+              {t("brandSubtitle")}
             </p>
           </div>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
+        <nav
+          className="hidden md:flex items-center gap-1"
+          aria-label="Main navigation"
+        >
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -61,8 +55,8 @@ export default function Header() {
                 className={({ isActive }) =>
                   `relative flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-blue-700 text-white shadow-sm'
-                      : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                      ? "bg-blue-700 text-white shadow-sm"
+                      : "text-slate-300 hover:bg-slate-800 hover:text-white"
                   }`
                 }
               >
@@ -71,10 +65,10 @@ export default function Header() {
                 {item.badge > 0 && (
                   <span
                     className={`min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-bold text-white flex items-center justify-center tabular-nums ${
-                      item.badgeColor || 'bg-blue-500'
+                      item.badgeColor || "bg-blue-500"
                     }`}
                   >
-                    {item.badge > 99 ? '99+' : item.badge}
+                    {item.badge > 99 ? "99+" : item.badge}
                   </span>
                 )}
               </NavLink>
@@ -97,11 +91,11 @@ export default function Header() {
           <button
             type="button"
             onClick={toggleLanguage}
-            aria-label={t('header.switchLangAria')}
+            aria-label={t("header.switchLangAria")}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-semibold text-white transition-colors"
           >
             <Globe className="w-4 h-4 text-blue-300" />
-            <span>{language === 'vi' ? 'VI / 中文' : '中文 / VI'}</span>
+            <span>{language === "vi" ? "VI / 中文" : "中文 / VI"}</span>
           </button>
         </div>
       </div>

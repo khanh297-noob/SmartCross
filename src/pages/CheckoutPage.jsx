@@ -162,16 +162,9 @@ export default function CheckoutPage() {
             <ArrowLeft className="w-4 h-4" />
             <span>{t('checkout.backToCart')}</span>
           </Link>
-          <div className="flex items-center gap-2.5 flex-wrap mt-1">
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">
-              {t('checkout.title')}
-            </h1>
-            {isBuyNow && (
-              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 ring-1 ring-blue-200">
-                {t('checkout.buyNowBadge')}
-              </span>
-            )}
-          </div>
+          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
+            {t('checkout.title')}
+          </h1>
         </div>
       </div>
 

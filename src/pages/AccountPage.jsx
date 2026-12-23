@@ -5,11 +5,9 @@ import {
   Copy,
   MapPin,
   Package,
-  RotateCcw,
   User,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import ConfirmModal from '../components/common/ConfirmModal';
 import EmptyState from '../components/common/EmptyState';
 import OrderCard from '../components/order/OrderCard';
 import {
@@ -30,13 +28,11 @@ export default function AccountPage() {
     exchangeRate,
     setExchangeRate,
     orders,
-    resetDemoData,
     showToast,
     t,
   } = useApp();
 
   const [copied, setCopied] = useState(false);
-  const [confirmOpen, setConfirmOpen] = useState(false);
   const [orderFilter, setOrderFilter] = useState('ALL');
 
   // 2-way CNY <-> VND converter state
@@ -367,36 +363,6 @@ export default function AccountPage() {
           </div>
         )}
       </section>
-
-      {/* Reset Demo */}
-      <section className="rounded-2xl border border-rose-200 bg-rose-50/60 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h3 className="text-sm font-bold text-rose-900">{t('account.resetTitle')}</h3>
-          <p className="text-xs text-rose-800/80 mt-0.5">{t('account.resetDesc')}</p>
-        </div>
-        <button
-          type="button"
-          onClick={() => setConfirmOpen(true)}
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-rose-300 text-rose-700 hover:bg-rose-600 hover:text-white hover:border-rose-600 text-xs sm:text-sm font-semibold transition-colors shrink-0"
-        >
-          <RotateCcw className="w-4 h-4" />
-          <span>{t('account.resetBtn')}</span>
-        </button>
-      </section>
-
-      <ConfirmModal
-        open={confirmOpen}
-        title={t('account.resetConfirmTitle')}
-        description={t('account.resetConfirmDesc')}
-        cancelLabel={t('account.cancel')}
-        confirmLabel={t('account.confirm')}
-        danger
-        onCancel={() => setConfirmOpen(false)}
-        onConfirm={() => {
-          setConfirmOpen(false);
-          resetDemoData();
-        }}
-      />
     </div>
   );
 }
