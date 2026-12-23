@@ -6,7 +6,7 @@
 export const TRANSLATIONS = {
   vi: {
     brandSubtitle: 'Đặt hàng & Vận chuyển Trung – Việt',
-    demoFooter: 'Phiên bản demo sử dụng dữ liệu mô phỏng phục vụ mục đích học tập — SMARTCROSS',
+    demoFooter: '--',
     nav: {
       home: 'Trang chủ',
       cart: 'Giỏ hàng',
@@ -230,7 +230,7 @@ export const TRANSLATIONS = {
   },
   zh: {
     brandSubtitle: '中越代购与跨境物流平台',
-    demoFooter: '演示版本，采用模拟数据，仅用于学习展示 — SMARTCROSS',
+    demoFooter: '--',
     nav: {
       home: '首页',
       cart: '购物车',
